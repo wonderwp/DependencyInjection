@@ -31,6 +31,13 @@ class ContainerTest extends TestCase
         $this->assertInstanceOf(Container::class, $fcac->getContainer());
     }
 
+    public function testContainerAwareTraitSetContainerIsFluent(): void
+    {
+        $fcac = new FakeContainerAwareClass();
+
+        $this->assertSame($fcac, $fcac->setContainer(Container::getInstance()));
+    }
+
     public function testContainerHasNoDumpTool(): void
     {
         $this->assertFalse(method_exists(Container::class, 'dump'));
