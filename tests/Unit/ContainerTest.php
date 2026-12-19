@@ -30,4 +30,14 @@ class ContainerTest extends TestCase
         $fcac->setContainer(Container::getInstance());
         $this->assertInstanceOf(Container::class, $fcac->getContainer());
     }
+
+    public function testContainerHasNoDumpTool(): void
+    {
+        $this->assertFalse(method_exists(Container::class, 'dump'));
+        $this->assertFalse(method_exists(Container::class, 'parseContainer'));
+        $this->assertFalse(method_exists(Container::class, 'parseItem'));
+        $this->assertFalse(method_exists(Container::class, 'write'));
+        $this->assertFalse(property_exists(Container::class, 'processed'));
+        $this->assertFalse(property_exists(Container::class, 'outOfRequestScopeTypes'));
+    }
 }
