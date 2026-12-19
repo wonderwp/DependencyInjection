@@ -7,9 +7,16 @@ trait ContainerAwareTrait
     /** @var \Pimple\Container */
     protected $container;
 
+    /**
+     * @param \Pimple\Container $container
+     *
+     * @return $this
+     */
     public function setContainer(\Pimple\Container $container)
     {
         $this->container = $container;
+
+        return $this;
     }
 
     /**
